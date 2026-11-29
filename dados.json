@@ -1,0 +1,42 @@
+[
+{
+  "model": "ocorrencias.ocorrencia",
+  "pk": 1,
+  "fields": {
+    "bairro": "Centro",
+    "motivo": "Substituição de transformador na Av. Bandeirantes (Protocolo Copel #2026-104)",
+    "unidades_afetadas": 180,
+    "energia_ativa": false
+  }
+},
+{
+  "model": "ocorrencias.ocorrencia",
+  "pk": 2,
+  "fields": {
+    "bairro": "Campus UENP / BR-369",
+    "motivo": "Manutenção preventiva concluída pela equipe Copel (Protocolo #2026-089)",
+    "unidades_afetadas": 45,
+    "energia_ativa": true
+  }
+},
+{
+  "model": "ocorrencias.ocorrencia",
+  "pk": 3,
+  "fields": {
+    "bairro": "Vila Maria",
+    "motivo": "Rompimento de cabo após rajada de vento (Protocolo Copel #2026-112)",
+    "unidades_afetadas": 320,
+    "energia_ativa": false
+  }
+},
+{
+  "model": "ocorrencias.ocorrencia",
+  "pk": 4,
+  "fields": {
+    "bairro": "Vila Lordani",
+    "motivo": "Rede operando normalmente após inspeção técnica (Protocolo Copel #2026-075)",
+    "unidades_afetadas": 95,
+    "energia_ativa": true
+  }
+}
+]
