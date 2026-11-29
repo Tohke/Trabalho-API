@@ -9,11 +9,10 @@ from .models import Ocorrencia
 from .services import sincronizar_bandeirantes_copel
 
 _ultima_sincronizacao: float | None = None
-INTERVALO_SYNC_SEGUNDOS = 900  # 15 minutos (ciclo de atualização da Copel)
+INTERVALO_SYNC_SEGUNDOS = 900
 
 
 def _garantir_dados_atualizados(forcar: bool = False):
-    """Sincroniza com a Copel na primeira leitura, a cada 15 min ou quando forçado."""
     global _ultima_sincronizacao
     agora = time.monotonic()
     precisa_sincronizar = (
@@ -26,18 +25,15 @@ def _garantir_dados_atualizados(forcar: bool = False):
         try:
             sincronizar_bandeirantes_copel()
         except Exception:
-            # Se a Copel estiver indisponível ou sem rede, mantém os dados do SQLite
             pass
 
 
 def _registrar_alteracao_manual():
-    """Posterga a sincronização automática para não sobrescrever testes manuais de CRUD."""
     global _ultima_sincronizacao
     _ultima_sincronizacao = time.monotonic()
 
 
 def ocorrencia_para_dict(ocorrencia):
-    """Converte uma instância de Ocorrencia em dicionário serializável para JSON."""
     return {
         "id": ocorrencia.id,
         "bairro": ocorrencia.bairro,
@@ -48,7 +44,6 @@ def ocorrencia_para_dict(ocorrencia):
 
 
 def _ler_json_dict(request):
-    """Lê e valida o corpo JSON da requisição como um dicionário Python."""
     try:
         dados = json.loads(request.body)
     except json.JSONDecodeError:
@@ -61,7 +56,6 @@ def _ler_json_dict(request):
 
 
 def _converter_inteiro(valor):
-    """Converte o valor de unidades_afetadas para inteiro ou retorna resposta 400."""
     if isinstance(valor, bool):
         return None, JsonResponse(
             {"erro": "O campo unidades_afetadas deve ser um número inteiro."},
@@ -78,7 +72,6 @@ def _converter_inteiro(valor):
 
 @csrf_exempt
 def ocorrencias(request):
-    """Lista todas as ocorrências (GET) ou cadastra uma nova ocorrência (POST)."""
     if request.method == "GET":
         forcar_sync = request.GET.get("sincronizar") == "1"
         _garantir_dados_atualizados(forcar=forcar_sync)
@@ -118,7 +111,6 @@ def ocorrencias(request):
 
 @csrf_exempt
 def ocorrencia_detalhe(request, id):
-    """Busca (GET), altera (PUT) ou exclui (DELETE) uma ocorrência pelo id."""
     try:
         ocorrencia = Ocorrencia.objects.get(id=id)
     except Ocorrencia.DoesNotExist:
@@ -149,7 +141,21 @@ def ocorrencia_detalhe(request, id):
             ocorrencia.unidades_afetadas = unidades
 
         if "energia_ativa" in dados:
-            ocorrencia.energia_ativa = bool(dados["energia_ativa"])
+            novo_estado = bool(dados["energia_ativa"])
+            ocorrencia.energia_ativa = novo_estado
+
+            if not novo_estado:
+                if "motivo" not in dados and ocorrencia.motivo.lower().startswith(
+                    "fornecimento normal"
+                ):
+                    ocorrencia.motivo = "Queda de energia registrada"
+                if "unidades_afetadas" not in dados and ocorrencia.unidades_afetadas <= 0:
+                    ocorrencia.unidades_afetadas = 1
+            else:
+                if "motivo" not in dados:
+                    ocorrencia.motivo = "Fornecimento normal"
+                if "unidades_afetadas" not in dados:
+                    ocorrencia.unidades_afetadas = 0
 
         ocorrencia.save()
         _registrar_alteracao_manual()
@@ -164,5 +170,4 @@ def ocorrencia_detalhe(request, id):
 
 
 def pagina(request):
-    """Renderiza a página web que consome a API via fetch."""
     return render(request, "ocorrencias/index.html")

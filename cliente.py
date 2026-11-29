@@ -19,7 +19,7 @@ for ocorrencia in dados["ocorrencias"]:
 
 nova = {
     "bairro": "Jardim Bela Vista",
-    "motivo": "Desligamento programado para poda de árvores (Protocolo Copel #2026-130)",
+    "motivo": "Desligamento programado para poda de árvores (Protocolo #2026-130)",
     "unidades_afetadas": 110,
 }
 resposta = requests.post(URL, json=nova)

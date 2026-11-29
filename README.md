@@ -1,6 +1,6 @@
-# API de Monitoramento de Energia — Bandeirantes-PR (Copel)
+# API de Monitoramento de Energia — Bandeirantes-PR
 
-Projeto desenvolvido em Django para registrar, consultar, atualizar e excluir ocorrências e estados de fornecimento de energia elétrica por bairro/setor no município de Bandeirantes-PR, integrado aos dados públicos de monitoramento da Copel (`cdn.copel.com/aneel-informacoes`).
+Projeto desenvolvido em Django para registrar, consultar, atualizar e excluir ocorrências e estados de fornecimento de energia elétrica por bairro/setor no município de Bandeirantes-PR, integrado aos dados públicos de monitoramento (`cdn.copel.com/aneel-informacoes`).
 
 ## Como rodar
 
@@ -16,7 +16,7 @@ Acesse a página web em `http://127.0.0.1:8000/` ou o painel administrativo em `
 
 ### Sincronização com a Copel e dados de teste
 
-A API sincroniza automaticamente os bairros e ocorrências ativas de Bandeirantes-PR nos endpoints da Copel a cada 15 minutos (ou sob demanda pelo botão **"Sincronizar com a Copel agora"** na página / parâmetro `GET /api/ocorrencias/?sincronizar=1`). Também é possível sincronizar via terminal:
+A API sincroniza automaticamente os bairros e ocorrências ativas de Bandeirantes-PR a cada 15 minutos (ou sob demanda pelo botão **"Sincronizar agora"** na página / parâmetro `GET /api/ocorrencias/?sincronizar=1`). Também é possível sincronizar via terminal:
 
 - Sincronização única: `python manage.py sincronizar_copel`
 - Sincronização contínua a cada 15 minutos: `python manage.py sincronizar_copel --intervalo 900`

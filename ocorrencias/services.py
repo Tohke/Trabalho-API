@@ -13,9 +13,30 @@ MUNICIPIO_ALVO = "BANDEIRANTES"
 
 _bairros_cache: list[str] | None = None
 
+NOMES_EXIBICAO_BAIRROS = {
+    "DAS DALIAS": "Jardim das Dálias",
+    "DOS PASSAROS": "Jardim dos Pássaros",
+    "DST NS DA CANDELARIA": "Distrito N. Sra. da Candelária",
+    "EURIPEDES RODRIGUES": "Eurípedes Rodrigues",
+    "JD CASTANHO": "Jardim Castanho",
+    "JOAO TEODORO": "João Teodoro",
+    "LORDANI": "Vila Lordani",
+    "MARIA": "Vila Maria",
+    "MARIO SERGIO": "Mário Sérgio",
+    "NS APARECIDA": "Nossa Senhora Aparecida",
+    "PARAISO": "Paraíso",
+    "POMPEIA": "Pompéia",
+    "PRQ INDUSTRIAL": "Parque Industrial",
+    "SAO FRANCISCO": "São Francisco",
+    "SAO GERALDO": "São Geraldo",
+    "SAO PEDRO": "São Pedro",
+    "UNIAO": "União",
+    "VITORIA": "Vitória",
+    "YARA": "Vila Yara",
+}
+
 
 def normalize_key(texto: str) -> str:
-    """Normaliza nomes de municípios e bairros (maiúsculas, sem acentos ou hífens)."""
     if not texto:
         return "DESCONHECIDO"
     sem_acentos = "".join(
@@ -23,14 +44,26 @@ def normalize_key(texto: str) -> str:
         for c in unicodedata.normalize("NFD", str(texto))
         if unicodedata.category(c) != "Mn"
     )
-    limpo = re.sub(r"['´`\-]", "", sem_acentos.upper()).strip()
+    limpo = re.sub(r"['´`\-.]", "", sem_acentos.upper()).strip()
     return re.sub(r"\s+", " ", limpo)
 
 
-def formatar_nome_bairro(texto: str) -> str:
-    """Formata o nome do bairro em Title Case preservando preposições em minúsculas."""
+_REVERSO_EXIBICAO = {
+    normalize_key(nome_exibicao): chave_oficial
+    for chave_oficial, nome_exibicao in NOMES_EXIBICAO_BAIRROS.items()
+}
+
+
+def chave_canonica_bairro(texto: str) -> str:
+    chave = normalize_key(texto)
+    return _REVERSO_EXIBICAO.get(chave, chave)
+
+
+def formatar_nome_bairro(chave_oficial: str) -> str:
+    if chave_oficial in NOMES_EXIBICAO_BAIRROS:
+        return NOMES_EXIBICAO_BAIRROS[chave_oficial]
     preps = {"da", "de", "do", "das", "dos", "e"}
-    palavras = texto.lower().split()
+    palavras = chave_oficial.lower().split()
     return " ".join(
         p if (i > 0 and p in preps) else p.capitalize()
         for i, p in enumerate(palavras)
@@ -38,7 +71,6 @@ def formatar_nome_bairro(texto: str) -> str:
 
 
 def _carregar_bairros_bandeirantes() -> list[str]:
-    """Busca e armazena em cache a lista oficial de bairros de Bandeirantes na Copel."""
     global _bairros_cache
     if _bairros_cache is not None:
         return _bairros_cache
@@ -52,16 +84,15 @@ def _carregar_bairros_bandeirantes() -> list[str]:
         if " - " in chave:
             mun, bairro = chave.split(" - ", 1)
             if normalize_key(mun) == MUNICIPIO_ALVO:
-                bairros.add(normalize_key(bairro))
+                bairros.add(chave_canonica_bairro(bairro))
 
     _bairros_cache = sorted(bairros)
     return _bairros_cache
 
 
 def _montar_motivo(registros: list[dict]) -> str:
-    """Gera a descrição do motivo e protocolo Copel a partir dos registros ativos."""
     if not registros:
-        return "Fornecimento normal (Copel)"
+        return "Fornecimento normal"
 
     primeiro = registros[0]
     eh_prog = (
@@ -85,7 +116,6 @@ def _montar_motivo(registros: list[dict]) -> str:
 
 
 def sincronizar_bandeirantes_copel() -> dict:
-    """Busca dados em tempo real da Copel e popula/atualiza as ocorrências de Bandeirantes."""
     bairros_conhecidos = _carregar_bairros_bandeirantes()
 
     cb = int(time.time() // 30)
@@ -104,7 +134,7 @@ def sincronizar_bandeirantes_copel() -> dict:
         if normalize_key(r.get("municipio")) != MUNICIPIO_ALVO:
             continue
 
-        b_key = normalize_key(r.get("bairro") or "CENTRO")
+        b_key = chave_canonica_bairro(r.get("bairro") or "CENTRO")
         ativas_por_bairro.setdefault(b_key, []).append(r)
 
     todos_bairros = set(bairros_conhecidos) | set(ativas_por_bairro.keys())
@@ -114,9 +144,10 @@ def sincronizar_bandeirantes_copel() -> dict:
     bairros_sem_energia = 0
 
     with transaction.atomic():
-        existentes = {
-            normalize_key(obj.bairro): obj for obj in Ocorrencia.objects.all()
-        }
+        existentes: dict[str, Ocorrencia] = {}
+        for obj in Ocorrencia.objects.all():
+            existentes[chave_canonica_bairro(obj.bairro)] = obj
+
         todos_bairros |= set(existentes.keys())
 
         for b_key in sorted(todos_bairros):
@@ -127,20 +158,24 @@ def sincronizar_bandeirantes_copel() -> dict:
             if tem_queda:
                 bairros_sem_energia += 1
             motivo = _montar_motivo(registros if tem_queda else [])
+            nome_bairro = formatar_nome_bairro(b_key)[:150]
 
             if b_key in existentes:
                 obj = existentes[b_key]
                 mudou = (
-                    obj.energia_ativa != energia_ativa
+                    obj.bairro != nome_bairro
+                    or obj.energia_ativa != energia_ativa
                     or obj.unidades_afetadas != unidades
                     or obj.motivo != motivo
                 )
                 if mudou:
+                    obj.bairro = nome_bairro
                     obj.energia_ativa = energia_ativa
                     obj.unidades_afetadas = unidades
                     obj.motivo = motivo
                     obj.save(
                         update_fields=[
+                            "bairro",
                             "energia_ativa",
                             "unidades_afetadas",
                             "motivo",
@@ -149,7 +184,7 @@ def sincronizar_bandeirantes_copel() -> dict:
                     atualizados += 1
             else:
                 Ocorrencia.objects.create(
-                    bairro=formatar_nome_bairro(b_key)[:150],
+                    bairro=nome_bairro,
                     motivo=motivo,
                     unidades_afetadas=unidades,
                     energia_ativa=energia_ativa,
