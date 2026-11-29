@@ -1,6 +1,6 @@
 # API de Monitoramento de Energia — Bandeirantes-PR (Copel)
 
-Projeto desenvolvido em Django para registrar, consultar, atualizar e excluir ocorrências e estados de fornecimento de energia elétrica por bairro/setor no município de Bandeirantes-PR, com base em boletins e protocolos da Copel.
+Projeto desenvolvido em Django para registrar, consultar, atualizar e excluir ocorrências e estados de fornecimento de energia elétrica por bairro/setor no município de Bandeirantes-PR, integrado aos dados públicos de monitoramento da Copel (`cdn.copel.com/aneel-informacoes`).
 
 ## Como rodar
 
@@ -14,9 +14,14 @@ Projeto desenvolvido em Django para registrar, consultar, atualizar e excluir oc
 
 Acesse a página web em `http://127.0.0.1:8000/` ou o painel administrativo em `http://127.0.0.1:8000/admin/`.
 
-### Dados de teste
+### Sincronização com a Copel e dados de teste
 
-O repositório já inclui o banco `db.sqlite3` com 4 registros pré-cadastrados de Bandeirantes-PR e o usuário administrador configurado, além do arquivo `dados.json` gerado com `python manage.py dumpdata ocorrencias --indent 2` (que pode ser importado em um banco limpo com `python manage.py loaddata dados.json`).
+A API sincroniza automaticamente os bairros e ocorrências ativas de Bandeirantes-PR nos endpoints da Copel a cada 15 minutos (ou sob demanda pelo botão **"Sincronizar com a Copel agora"** na página / parâmetro `GET /api/ocorrencias/?sincronizar=1`). Também é possível sincronizar via terminal:
+
+- Sincronização única: `python manage.py sincronizar_copel`
+- Sincronização contínua a cada 15 minutos: `python manage.py sincronizar_copel --intervalo 900`
+
+O repositório já inclui o banco `db.sqlite3` populado com os bairros de Bandeirantes-PR e o usuário administrador configurado, além do arquivo `dados.json` gerado com `python manage.py dumpdata ocorrencias --indent 2` (que pode ser importado em um banco limpo com `python manage.py loaddata dados.json`).
 
 ## Admin
 

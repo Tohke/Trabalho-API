@@ -1,10 +1,39 @@
 import json
+import time
 
 from django.http import HttpResponse, JsonResponse
 from django.shortcuts import render
 from django.views.decorators.csrf import csrf_exempt
 
 from .models import Ocorrencia
+from .services import sincronizar_bandeirantes_copel
+
+_ultima_sincronizacao: float | None = None
+INTERVALO_SYNC_SEGUNDOS = 900  # 15 minutos (ciclo de atualização da Copel)
+
+
+def _garantir_dados_atualizados(forcar: bool = False):
+    """Sincroniza com a Copel na primeira leitura, a cada 15 min ou quando forçado."""
+    global _ultima_sincronizacao
+    agora = time.monotonic()
+    precisa_sincronizar = (
+        forcar
+        or _ultima_sincronizacao is None
+        or (agora - _ultima_sincronizacao >= INTERVALO_SYNC_SEGUNDOS)
+    )
+    if precisa_sincronizar:
+        _ultima_sincronizacao = agora
+        try:
+            sincronizar_bandeirantes_copel()
+        except Exception:
+            # Se a Copel estiver indisponível ou sem rede, mantém os dados do SQLite
+            pass
+
+
+def _registrar_alteracao_manual():
+    """Posterga a sincronização automática para não sobrescrever testes manuais de CRUD."""
+    global _ultima_sincronizacao
+    _ultima_sincronizacao = time.monotonic()
 
 
 def ocorrencia_para_dict(ocorrencia):
@@ -51,8 +80,11 @@ def _converter_inteiro(valor):
 def ocorrencias(request):
     """Lista todas as ocorrências (GET) ou cadastra uma nova ocorrência (POST)."""
     if request.method == "GET":
+        forcar_sync = request.GET.get("sincronizar") == "1"
+        _garantir_dados_atualizados(forcar=forcar_sync)
+
         lista = []
-        for ocorrencia in Ocorrencia.objects.all().order_by("bairro"):
+        for ocorrencia in Ocorrencia.objects.all().order_by("energia_ativa", "bairro"):
             lista.append(ocorrencia_para_dict(ocorrencia))
         return JsonResponse({"ocorrencias": lista})
 
@@ -78,6 +110,7 @@ def ocorrencias(request):
             unidades_afetadas=unidades,
             energia_ativa=bool(dados.get("energia_ativa", False)),
         )
+        _registrar_alteracao_manual()
         return JsonResponse(ocorrencia_para_dict(ocorrencia), status=201)
 
     return JsonResponse({"erro": "Método não permitido."}, status=405)
@@ -119,10 +152,12 @@ def ocorrencia_detalhe(request, id):
             ocorrencia.energia_ativa = bool(dados["energia_ativa"])
 
         ocorrencia.save()
+        _registrar_alteracao_manual()
         return JsonResponse(ocorrencia_para_dict(ocorrencia))
 
     if request.method == "DELETE":
         ocorrencia.delete()
+        _registrar_alteracao_manual()
         return HttpResponse(status=204)
 
     return JsonResponse({"erro": "Método não permitido."}, status=405)

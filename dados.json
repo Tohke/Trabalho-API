@@ -1,41 +1,461 @@
 [
 {
   "model": "ocorrencias.ocorrencia",
-  "pk": 1,
+  "pk": 7,
   "fields": {
-    "bairro": "Centro",
-    "motivo": "Substituição de transformador na Av. Bandeirantes (Protocolo Copel #2026-104)",
-    "unidades_afetadas": 180,
-    "energia_ativa": false
-  }
-},
-{
-  "model": "ocorrencias.ocorrencia",
-  "pk": 2,
-  "fields": {
-    "bairro": "Campus UENP / BR-369",
-    "motivo": "Manutenção preventiva concluída pela equipe Copel (Protocolo #2026-089)",
-    "unidades_afetadas": 45,
+    "bairro": "Alphaville",
+    "motivo": "Fornecimento normal (Copel)",
+    "unidades_afetadas": 0,
     "energia_ativa": true
   }
 },
 {
   "model": "ocorrencias.ocorrencia",
-  "pk": 3,
+  "pk": 8,
   "fields": {
-    "bairro": "Vila Maria",
-    "motivo": "Rompimento de cabo após rajada de vento (Protocolo Copel #2026-112)",
-    "unidades_afetadas": 320,
+    "bairro": "Ana Rosa",
+    "motivo": "Fornecimento normal (Copel)",
+    "unidades_afetadas": 0,
+    "energia_ativa": true
+  }
+},
+{
+  "model": "ocorrencias.ocorrencia",
+  "pk": 9,
+  "fields": {
+    "bairro": "Bela Vista",
+    "motivo": "Fornecimento normal (Copel)",
+    "unidades_afetadas": 0,
+    "energia_ativa": true
+  }
+},
+{
+  "model": "ocorrencias.ocorrencia",
+  "pk": 10,
+  "fields": {
+    "bairro": "Beleville",
+    "motivo": "Fornecimento normal (Copel)",
+    "unidades_afetadas": 0,
+    "energia_ativa": true
+  }
+},
+{
+  "model": "ocorrencias.ocorrencia",
+  "pk": 11,
+  "fields": {
+    "bairro": "Carvalho Henriques",
+    "motivo": "Fornecimento normal (Copel)",
+    "unidades_afetadas": 0,
+    "energia_ativa": true
+  }
+},
+{
+  "model": "ocorrencias.ocorrencia",
+  "pk": 12,
+  "fields": {
+    "bairro": "Celso Fontes",
+    "motivo": "Fornecimento normal (Copel)",
+    "unidades_afetadas": 0,
+    "energia_ativa": true
+  }
+},
+{
+  "model": "ocorrencias.ocorrencia",
+  "pk": 13,
+  "fields": {
+    "bairro": "Centro",
+    "motivo": "Interrupção não programada - Em Deslocamento (OC-PR-1-26I29332)",
+    "unidades_afetadas": 1,
     "energia_ativa": false
   }
 },
 {
   "model": "ocorrencias.ocorrencia",
-  "pk": 4,
+  "pk": 14,
   "fields": {
-    "bairro": "Vila Lordani",
-    "motivo": "Rede operando normalmente após inspeção técnica (Protocolo Copel #2026-075)",
-    "unidades_afetadas": 95,
+    "bairro": "Cidade Nova",
+    "motivo": "Fornecimento normal (Copel)",
+    "unidades_afetadas": 0,
+    "energia_ativa": true
+  }
+},
+{
+  "model": "ocorrencias.ocorrencia",
+  "pk": 15,
+  "fields": {
+    "bairro": "Das Dalias",
+    "motivo": "Fornecimento normal (Copel)",
+    "unidades_afetadas": 0,
+    "energia_ativa": true
+  }
+},
+{
+  "model": "ocorrencias.ocorrencia",
+  "pk": 16,
+  "fields": {
+    "bairro": "Deijo Mineiro",
+    "motivo": "Fornecimento normal (Copel)",
+    "unidades_afetadas": 0,
+    "energia_ativa": true
+  }
+},
+{
+  "model": "ocorrencias.ocorrencia",
+  "pk": 17,
+  "fields": {
+    "bairro": "Dos Passaros",
+    "motivo": "Fornecimento normal (Copel)",
+    "unidades_afetadas": 0,
+    "energia_ativa": true
+  }
+},
+{
+  "model": "ocorrencias.ocorrencia",
+  "pk": 18,
+  "fields": {
+    "bairro": "Dst Ns da Candelaria",
+    "motivo": "Fornecimento normal (Copel)",
+    "unidades_afetadas": 0,
+    "energia_ativa": true
+  }
+},
+{
+  "model": "ocorrencias.ocorrencia",
+  "pk": 19,
+  "fields": {
+    "bairro": "Euripedes Rodrigues",
+    "motivo": "Fornecimento normal (Copel)",
+    "unidades_afetadas": 0,
+    "energia_ativa": true
+  }
+},
+{
+  "model": "ocorrencias.ocorrencia",
+  "pk": 20,
+  "fields": {
+    "bairro": "Habitar Brasil",
+    "motivo": "Fornecimento normal (Copel)",
+    "unidades_afetadas": 0,
+    "energia_ativa": true
+  }
+},
+{
+  "model": "ocorrencias.ocorrencia",
+  "pk": 21,
+  "fields": {
+    "bairro": "Humberto Teixeira",
+    "motivo": "Fornecimento normal (Copel)",
+    "unidades_afetadas": 0,
+    "energia_ativa": true
+  }
+},
+{
+  "model": "ocorrencias.ocorrencia",
+  "pk": 22,
+  "fields": {
+    "bairro": "Invernada",
+    "motivo": "Fornecimento normal (Copel)",
+    "unidades_afetadas": 0,
+    "energia_ativa": true
+  }
+},
+{
+  "model": "ocorrencias.ocorrencia",
+  "pk": 23,
+  "fields": {
+    "bairro": "Jd Castanho",
+    "motivo": "Fornecimento normal (Copel)",
+    "unidades_afetadas": 0,
+    "energia_ativa": true
+  }
+},
+{
+  "model": "ocorrencias.ocorrencia",
+  "pk": 24,
+  "fields": {
+    "bairro": "Joao Teodoro",
+    "motivo": "Fornecimento normal (Copel)",
+    "unidades_afetadas": 0,
+    "energia_ativa": true
+  }
+},
+{
+  "model": "ocorrencias.ocorrencia",
+  "pk": 25,
+  "fields": {
+    "bairro": "Julieta Lordani",
+    "motivo": "Fornecimento normal (Copel)",
+    "unidades_afetadas": 0,
+    "energia_ativa": true
+  }
+},
+{
+  "model": "ocorrencias.ocorrencia",
+  "pk": 26,
+  "fields": {
+    "bairro": "Lordani",
+    "motivo": "Fornecimento normal (Copel)",
+    "unidades_afetadas": 0,
+    "energia_ativa": true
+  }
+},
+{
+  "model": "ocorrencias.ocorrencia",
+  "pk": 27,
+  "fields": {
+    "bairro": "Macedo",
+    "motivo": "Fornecimento normal (Copel)",
+    "unidades_afetadas": 0,
+    "energia_ativa": true
+  }
+},
+{
+  "model": "ocorrencias.ocorrencia",
+  "pk": 28,
+  "fields": {
+    "bairro": "Maria",
+    "motivo": "Fornecimento normal (Copel)",
+    "unidades_afetadas": 0,
+    "energia_ativa": true
+  }
+},
+{
+  "model": "ocorrencias.ocorrencia",
+  "pk": 29,
+  "fields": {
+    "bairro": "Mario Sergio",
+    "motivo": "Fornecimento normal (Copel)",
+    "unidades_afetadas": 0,
+    "energia_ativa": true
+  }
+},
+{
+  "model": "ocorrencias.ocorrencia",
+  "pk": 30,
+  "fields": {
+    "bairro": "Matida",
+    "motivo": "Fornecimento normal (Copel)",
+    "unidades_afetadas": 0,
+    "energia_ativa": true
+  }
+},
+{
+  "model": "ocorrencias.ocorrencia",
+  "pk": 31,
+  "fields": {
+    "bairro": "Monte Santo",
+    "motivo": "Fornecimento normal (Copel)",
+    "unidades_afetadas": 0,
+    "energia_ativa": true
+  }
+},
+{
+  "model": "ocorrencias.ocorrencia",
+  "pk": 32,
+  "fields": {
+    "bairro": "Moretti",
+    "motivo": "Fornecimento normal (Copel)",
+    "unidades_afetadas": 0,
+    "energia_ativa": true
+  }
+},
+{
+  "model": "ocorrencias.ocorrencia",
+  "pk": 33,
+  "fields": {
+    "bairro": "Ns Aparecida",
+    "motivo": "Fornecimento normal (Copel)",
+    "unidades_afetadas": 0,
+    "energia_ativa": true
+  }
+},
+{
+  "model": "ocorrencias.ocorrencia",
+  "pk": 34,
+  "fields": {
+    "bairro": "Ouro Verde",
+    "motivo": "Fornecimento normal (Copel)",
+    "unidades_afetadas": 0,
+    "energia_ativa": true
+  }
+},
+{
+  "model": "ocorrencias.ocorrencia",
+  "pk": 35,
+  "fields": {
+    "bairro": "Paraiso",
+    "motivo": "Fornecimento normal (Copel)",
+    "unidades_afetadas": 0,
+    "energia_ativa": true
+  }
+},
+{
+  "model": "ocorrencias.ocorrencia",
+  "pk": 36,
+  "fields": {
+    "bairro": "Perobinha",
+    "motivo": "Fornecimento normal (Copel)",
+    "unidades_afetadas": 0,
+    "energia_ativa": true
+  }
+},
+{
+  "model": "ocorrencias.ocorrencia",
+  "pk": 37,
+  "fields": {
+    "bairro": "Pompeia",
+    "motivo": "Fornecimento normal (Copel)",
+    "unidades_afetadas": 0,
+    "energia_ativa": true
+  }
+},
+{
+  "model": "ocorrencias.ocorrencia",
+  "pk": 38,
+  "fields": {
+    "bairro": "Primavera",
+    "motivo": "Fornecimento normal (Copel)",
+    "unidades_afetadas": 0,
+    "energia_ativa": true
+  }
+},
+{
+  "model": "ocorrencias.ocorrencia",
+  "pk": 39,
+  "fields": {
+    "bairro": "Prq Industrial",
+    "motivo": "Fornecimento normal (Copel)",
+    "unidades_afetadas": 0,
+    "energia_ativa": true
+  }
+},
+{
+  "model": "ocorrencias.ocorrencia",
+  "pk": 40,
+  "fields": {
+    "bairro": "Rural",
+    "motivo": "Fornecimento normal (Copel)",
+    "unidades_afetadas": 0,
+    "energia_ativa": true
+  }
+},
+{
+  "model": "ocorrencias.ocorrencia",
+  "pk": 41,
+  "fields": {
+    "bairro": "San Rafael",
+    "motivo": "Fornecimento normal (Copel)",
+    "unidades_afetadas": 0,
+    "energia_ativa": true
+  }
+},
+{
+  "model": "ocorrencias.ocorrencia",
+  "pk": 42,
+  "fields": {
+    "bairro": "Santa Maria",
+    "motivo": "Fornecimento normal (Copel)",
+    "unidades_afetadas": 0,
+    "energia_ativa": true
+  }
+},
+{
+  "model": "ocorrencias.ocorrencia",
+  "pk": 43,
+  "fields": {
+    "bairro": "Sao Francisco",
+    "motivo": "Fornecimento normal (Copel)",
+    "unidades_afetadas": 0,
+    "energia_ativa": true
+  }
+},
+{
+  "model": "ocorrencias.ocorrencia",
+  "pk": 44,
+  "fields": {
+    "bairro": "Sao Geraldo",
+    "motivo": "Fornecimento normal (Copel)",
+    "unidades_afetadas": 0,
+    "energia_ativa": true
+  }
+},
+{
+  "model": "ocorrencias.ocorrencia",
+  "pk": 45,
+  "fields": {
+    "bairro": "Sao Pedro",
+    "motivo": "Fornecimento normal (Copel)",
+    "unidades_afetadas": 0,
+    "energia_ativa": true
+  }
+},
+{
+  "model": "ocorrencias.ocorrencia",
+  "pk": 46,
+  "fields": {
+    "bairro": "Tonico Matheus",
+    "motivo": "Fornecimento normal (Copel)",
+    "unidades_afetadas": 0,
+    "energia_ativa": true
+  }
+},
+{
+  "model": "ocorrencias.ocorrencia",
+  "pk": 47,
+  "fields": {
+    "bairro": "Torres",
+    "motivo": "Fornecimento normal (Copel)",
+    "unidades_afetadas": 0,
+    "energia_ativa": true
+  }
+},
+{
+  "model": "ocorrencias.ocorrencia",
+  "pk": 48,
+  "fields": {
+    "bairro": "Uniao",
+    "motivo": "Fornecimento normal (Copel)",
+    "unidades_afetadas": 0,
+    "energia_ativa": true
+  }
+},
+{
+  "model": "ocorrencias.ocorrencia",
+  "pk": 49,
+  "fields": {
+    "bairro": "Vitoria",
+    "motivo": "Fornecimento normal (Copel)",
+    "unidades_afetadas": 0,
+    "energia_ativa": true
+  }
+},
+{
+  "model": "ocorrencias.ocorrencia",
+  "pk": 50,
+  "fields": {
+    "bairro": "Yara",
+    "motivo": "Fornecimento normal (Copel)",
+    "unidades_afetadas": 0,
+    "energia_ativa": true
+  }
+},
+{
+  "model": "ocorrencias.ocorrencia",
+  "pk": 51,
+  "fields": {
+    "bairro": "Zambon",
+    "motivo": "Fornecimento normal (Copel)",
+    "unidades_afetadas": 0,
+    "energia_ativa": true
+  }
+},
+{
+  "model": "ocorrencias.ocorrencia",
+  "pk": 52,
+  "fields": {
+    "bairro": "Zequinha Resende",
+    "motivo": "Fornecimento normal (Copel)",
+    "unidades_afetadas": 0,
     "energia_ativa": true
   }
 }
