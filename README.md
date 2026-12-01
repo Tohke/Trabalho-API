@@ -14,14 +14,14 @@ Projeto desenvolvido em Django para registrar, consultar, atualizar e excluir oc
 
 Acesse a página web em `http://127.0.0.1:8000/` ou o painel administrativo em `http://127.0.0.1:8000/admin/`.
 
-### Sincronização com a Copel e dados de teste
+### Sincronização com dados públicos e dados de teste
 
-A API sincroniza automaticamente os bairros e ocorrências ativas de Bandeirantes-PR a cada 15 minutos (ou sob demanda pelo botão **"Sincronizar agora"** na página / parâmetro `GET /api/ocorrencias/?sincronizar=1`). Também é possível sincronizar via terminal:
+A API sincroniza automaticamente os bairros monitorados e eventuais ocorrências ativas de Bandeirantes-PR a cada 15 minutos (ou sob demanda pelo botão **"Sincronizar agora"** na página / parâmetro `GET /api/ocorrencias/?sincronizar=1`). Na página web, o formulário lista apenas os **46 bairros oficiais de Bandeirantes-PR** cobertos pelo monitoramento, garantindo que todo setor cadastrado seja acompanhado pelas atualizações automáticas. Também é possível sincronizar via terminal:
 
 - Sincronização única: `python manage.py sincronizar_copel`
 - Sincronização contínua a cada 15 minutos: `python manage.py sincronizar_copel --intervalo 900`
 
-O repositório já inclui o banco `db.sqlite3` populado com os bairros de Bandeirantes-PR e o usuário administrador configurado, além do arquivo `dados.json` gerado com `python manage.py dumpdata ocorrencias --indent 2` (que pode ser importado em um banco limpo com `python manage.py loaddata dados.json`).
+O repositório já inclui o banco `db.sqlite3` populado com os setores iniciais de Bandeirantes-PR e o usuário administrador configurado, além do arquivo `dados.json` gerado com `python manage.py dumpdata ocorrencias --indent 2` (que pode ser importado em um banco limpo com `python manage.py loaddata dados.json`).
 
 ## Admin
 

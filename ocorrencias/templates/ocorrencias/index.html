@@ -11,11 +11,16 @@
             margin: 30px auto;
             padding: 0 16px;
         }
+        input, select {
+            padding: 6px;
+            margin: 4px 4px 4px 0;
+        }
         li {
             margin: 10px 0;
         }
         button {
-            padding: 6px 12px;
+            margin-left: 6px;
+            padding: 4px 8px;
             cursor: pointer;
         }
         .cabecalho-lista {
@@ -30,6 +35,10 @@
         }
         .normalizada {
             color: #1b5e20;
+        }
+        #mensagem {
+            color: darkred;
+            min-height: 20px;
         }
         #alerta-queda {
             display: none;
@@ -55,6 +64,20 @@
 <body>
     <h1>Monitoramento de Energia — Bandeirantes-PR</h1>
 
+    <h2>Monitorar bairro / registrar ocorrência</h2>
+    <form id="formulario">
+        <select id="bairro">
+            <option value="">Selecione um bairro de Bandeirantes...</option>
+            {% for bairro in bairros %}
+            <option value="{{ bairro }}">{{ bairro }}</option>
+            {% endfor %}
+        </select>
+        <input type="text" id="motivo" placeholder="Motivo / Observação">
+        <input type="number" id="unidades_afetadas" placeholder="Unidades afetadas">
+        <button type="submit">Cadastrar</button>
+    </form>
+    <p id="mensagem"></p>
+
     <div class="cabecalho-lista">
         <h2>Estado de Energia por Setor</h2>
         <button type="button" id="botao-sincronizar">Sincronizar agora</button>
@@ -68,6 +91,8 @@
     <script>
         const API = "/api/ocorrencias/";
         const lista = document.getElementById("lista");
+        const formulario = document.getElementById("formulario");
+        const mensagem = document.getElementById("mensagem");
         const botaoSincronizar = document.getElementById("botao-sincronizar");
         const alertaQueda = document.getElementById("alerta-queda");
 
@@ -92,6 +117,18 @@
                     + estadoTexto;
 
                 item.className = ocorrencia.energia_ativa ? "normalizada" : "sem-energia";
+
+                const botaoEstado = document.createElement("button");
+                botaoEstado.textContent = ocorrencia.energia_ativa
+                    ? "Reportar Queda"
+                    : "Restabelecer Energia";
+                botaoEstado.onclick = () => alterarEstadoEnergia(ocorrencia);
+
+                const botaoExcluir = document.createElement("button");
+                botaoExcluir.textContent = "Excluir";
+                botaoExcluir.onclick = () => excluirOcorrencia(ocorrencia.id);
+
+                item.append(botaoEstado, botaoExcluir);
                 lista.appendChild(item);
             }
             alertaQueda.style.display = temSetorSemEnergia ? "block" : "none";
@@ -102,11 +139,69 @@
             botaoSincronizar.textContent = "Sincronizando...";
             try {
                 await carregarOcorrencias(true);
+                mensagem.textContent = "";
             } finally {
                 botaoSincronizar.disabled = false;
                 botaoSincronizar.textContent = "Sincronizar agora";
             }
         });
+
+        formulario.addEventListener("submit", async (evento) => {
+            evento.preventDefault();
+
+            const unidadesValor = document.getElementById("unidades_afetadas").value;
+            const novaOcorrencia = {
+                bairro: document.getElementById("bairro").value,
+                motivo: document.getElementById("motivo").value,
+                unidades_afetadas: unidadesValor === "" ? "" : Number(unidadesValor),
+            };
+
+            const resposta = await fetch(API, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(novaOcorrencia),
+            });
+
+            if (resposta.status === 201) {
+                mensagem.textContent = "";
+                formulario.reset();
+                carregarOcorrencias();
+            } else {
+                const dados = await resposta.json();
+                mensagem.textContent = dados.erro;
+            }
+        });
+
+        async function alterarEstadoEnergia(ocorrencia) {
+            const resposta = await fetch(API + ocorrencia.id + "/", {
+                method: "PUT",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ energia_ativa: !ocorrencia.energia_ativa }),
+            });
+
+            if (!resposta.ok) {
+                const dados = await resposta.json();
+                mensagem.textContent = dados.erro || "Erro ao atualizar ocorrência.";
+                return;
+            }
+
+            mensagem.textContent = "";
+            carregarOcorrencias();
+        }
+
+        async function excluirOcorrencia(id) {
+            if (!confirm("Excluir este setor do monitoramento?")) {
+                return;
+            }
+            const resposta = await fetch(API + id + "/", { method: "DELETE" });
+            if (!resposta.ok) {
+                const dados = await resposta.json();
+                mensagem.textContent = dados.erro || "Erro ao excluir ocorrência.";
+                return;
+            }
+            mensagem.textContent = "";
+            carregarOcorrencias();
+        }
 
         carregarOcorrencias();
     </script>

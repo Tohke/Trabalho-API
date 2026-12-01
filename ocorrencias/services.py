@@ -11,6 +11,64 @@ URL_OCORRENCIAS = "https://cdn.copel.com/aneel-informacoes/api/portal/mapa_polig
 URL_BAIRROS = "https://cdn.copel.com/aneel-informacoes/static/mapas/finais/bairros_index.json"
 MUNICIPIO_ALVO = "BANDEIRANTES"
 
+BAIRROS_OFICIAIS_BANDEIRANTES = [
+    "ALPHAVILLE",
+    "ANA ROSA",
+    "BELA VISTA",
+    "BELEVILLE",
+    "CARVALHO HENRIQUES",
+    "CELSO FONTES",
+    "CENTRO",
+    "CIDADE NOVA",
+    "DAS DALIAS",
+    "DEIJO MINEIRO",
+    "DOS PASSAROS",
+    "DST NS DA CANDELARIA",
+    "EURIPEDES RODRIGUES",
+    "HABITAR BRASIL",
+    "HUMBERTO TEIXEIRA",
+    "INVERNADA",
+    "JD CASTANHO",
+    "JOAO TEODORO",
+    "JULIETA LORDANI",
+    "LORDANI",
+    "MACEDO",
+    "MARIA",
+    "MARIO SERGIO",
+    "MATIDA",
+    "MONTE SANTO",
+    "MORETTI",
+    "NS APARECIDA",
+    "OURO VERDE",
+    "PARAISO",
+    "PEROBINHA",
+    "POMPEIA",
+    "PRIMAVERA",
+    "PRQ INDUSTRIAL",
+    "RURAL",
+    "SAN RAFAEL",
+    "SANTA MARIA",
+    "SAO FRANCISCO",
+    "SAO GERALDO",
+    "SAO PEDRO",
+    "TONICO MATHEUS",
+    "TORRES",
+    "UNIAO",
+    "VITORIA",
+    "YARA",
+    "ZAMBON",
+    "ZEQUINHA RESENDE",
+]
+
+BAIRROS_INICIAIS = [
+    "CENTRO",
+    "JD CASTANHO",
+    "PRQ INDUSTRIAL",
+    "LORDANI",
+    "MARIA",
+    "YARA",
+]
+
 _bairros_cache: list[str] | None = None
 
 NOMES_EXIBICAO_BAIRROS = {
@@ -90,6 +148,14 @@ def _carregar_bairros_bandeirantes() -> list[str]:
     return _bairros_cache
 
 
+def obter_bairros_oficiais_bandeirantes() -> list[str]:
+    if _bairros_cache is not None:
+        chaves = _bairros_cache
+    else:
+        chaves = BAIRROS_OFICIAIS_BANDEIRANTES
+    return sorted({formatar_nome_bairro(c) for c in chaves})
+
+
 def _montar_motivo(registros: list[dict]) -> str:
     if not registros:
         return "Fornecimento normal"
@@ -115,8 +181,11 @@ def _montar_motivo(registros: list[dict]) -> str:
     return f"{tipo} - {status}{protocolos}"[:200]
 
 
-def sincronizar_bandeirantes_copel() -> dict:
-    bairros_conhecidos = _carregar_bairros_bandeirantes()
+def sincronizar_bandeirantes_copel(incluir_iniciais: bool = False) -> dict:
+    try:
+        _carregar_bairros_bandeirantes()
+    except requests.RequestException:
+        pass
 
     cb = int(time.time() // 30)
     resp = requests.get(URL_OCORRENCIAS, params={"_": cb}, timeout=15)
@@ -137,18 +206,18 @@ def sincronizar_bandeirantes_copel() -> dict:
         b_key = chave_canonica_bairro(r.get("bairro") or "CENTRO")
         ativas_por_bairro.setdefault(b_key, []).append(r)
 
-    todos_bairros = set(bairros_conhecidos) | set(ativas_por_bairro.keys())
-
     criados = 0
     atualizados = 0
     bairros_sem_energia = 0
 
     with transaction.atomic():
-        existentes: dict[str, Ocorrencia] = {}
+        existentes: dict[str, list[Ocorrencia]] = {}
         for obj in Ocorrencia.objects.all():
-            existentes[chave_canonica_bairro(obj.bairro)] = obj
+            existentes.setdefault(chave_canonica_bairro(obj.bairro), []).append(obj)
 
-        todos_bairros |= set(existentes.keys())
+        todos_bairros = set(existentes.keys()) | set(ativas_por_bairro.keys())
+        if incluir_iniciais or not existentes:
+            todos_bairros |= set(BAIRROS_INICIAIS)
 
         for b_key in sorted(todos_bairros):
             registros = ativas_por_bairro.get(b_key, [])
@@ -161,27 +230,27 @@ def sincronizar_bandeirantes_copel() -> dict:
             nome_bairro = formatar_nome_bairro(b_key)[:150]
 
             if b_key in existentes:
-                obj = existentes[b_key]
-                mudou = (
-                    obj.bairro != nome_bairro
-                    or obj.energia_ativa != energia_ativa
-                    or obj.unidades_afetadas != unidades
-                    or obj.motivo != motivo
-                )
-                if mudou:
-                    obj.bairro = nome_bairro
-                    obj.energia_ativa = energia_ativa
-                    obj.unidades_afetadas = unidades
-                    obj.motivo = motivo
-                    obj.save(
-                        update_fields=[
-                            "bairro",
-                            "energia_ativa",
-                            "unidades_afetadas",
-                            "motivo",
-                        ]
+                for obj in existentes[b_key]:
+                    mudou = (
+                        obj.bairro != nome_bairro
+                        or obj.energia_ativa != energia_ativa
+                        or obj.unidades_afetadas != unidades
+                        or obj.motivo != motivo
                     )
-                    atualizados += 1
+                    if mudou:
+                        obj.bairro = nome_bairro
+                        obj.energia_ativa = energia_ativa
+                        obj.unidades_afetadas = unidades
+                        obj.motivo = motivo
+                        obj.save(
+                            update_fields=[
+                                "bairro",
+                                "energia_ativa",
+                                "unidades_afetadas",
+                                "motivo",
+                            ]
+                        )
+                        atualizados += 1
             else:
                 Ocorrencia.objects.create(
                     bairro=nome_bairro,

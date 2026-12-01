@@ -1,77 +1,27 @@
 [
 {
   "model": "ocorrencias.ocorrencia",
-  "pk": 15,
+  "pk": 64,
   "fields": {
-    "bairro": "Jardim das Dálias",
-    "motivo": "Fornecimento normal",
-    "unidades_afetadas": 0,
-    "energia_ativa": true
+    "bairro": "Centro",
+    "motivo": "Interrupção não programada - Preparação (OC-PR-202613866742)",
+    "unidades_afetadas": 1,
+    "energia_ativa": false
   }
 },
 {
   "model": "ocorrencias.ocorrencia",
-  "pk": 17,
-  "fields": {
-    "bairro": "Jardim dos Pássaros",
-    "motivo": "Fornecimento normal",
-    "unidades_afetadas": 0,
-    "energia_ativa": true
-  }
-},
-{
-  "model": "ocorrencias.ocorrencia",
-  "pk": 18,
-  "fields": {
-    "bairro": "Distrito N. Sra. da Candelária",
-    "motivo": "Fornecimento normal",
-    "unidades_afetadas": 0,
-    "energia_ativa": true
-  }
-},
-{
-  "model": "ocorrencias.ocorrencia",
-  "pk": 19,
-  "fields": {
-    "bairro": "Eurípedes Rodrigues",
-    "motivo": "Fornecimento normal",
-    "unidades_afetadas": 0,
-    "energia_ativa": true
-  }
-},
-{
-  "model": "ocorrencias.ocorrencia",
-  "pk": 20,
-  "fields": {
-    "bairro": "Habitar Brasil",
-    "motivo": "Fornecimento normal",
-    "unidades_afetadas": 0,
-    "energia_ativa": true
-  }
-},
-{
-  "model": "ocorrencias.ocorrencia",
-  "pk": 21,
+  "pk": 65,
   "fields": {
     "bairro": "Humberto Teixeira",
-    "motivo": "Fornecimento normal",
-    "unidades_afetadas": 0,
-    "energia_ativa": true
+    "motivo": "Interrupção não programada - Preparação (OC-PR-202613884520)",
+    "unidades_afetadas": 1,
+    "energia_ativa": false
   }
 },
 {
   "model": "ocorrencias.ocorrencia",
-  "pk": 22,
-  "fields": {
-    "bairro": "Invernada",
-    "motivo": "Fornecimento normal",
-    "unidades_afetadas": 0,
-    "energia_ativa": true
-  }
-},
-{
-  "model": "ocorrencias.ocorrencia",
-  "pk": 23,
+  "pk": 66,
   "fields": {
     "bairro": "Jardim Castanho",
     "motivo": "Fornecimento normal",
@@ -81,27 +31,7 @@
 },
 {
   "model": "ocorrencias.ocorrencia",
-  "pk": 24,
-  "fields": {
-    "bairro": "João Teodoro",
-    "motivo": "Fornecimento normal",
-    "unidades_afetadas": 0,
-    "energia_ativa": true
-  }
-},
-{
-  "model": "ocorrencias.ocorrencia",
-  "pk": 25,
-  "fields": {
-    "bairro": "Julieta Lordani",
-    "motivo": "Fornecimento normal",
-    "unidades_afetadas": 0,
-    "energia_ativa": true
-  }
-},
-{
-  "model": "ocorrencias.ocorrencia",
-  "pk": 26,
+  "pk": 67,
   "fields": {
     "bairro": "Vila Lordani",
     "motivo": "Fornecimento normal",
@@ -111,17 +41,17 @@
 },
 {
   "model": "ocorrencias.ocorrencia",
-  "pk": 27,
+  "pk": 68,
   "fields": {
     "bairro": "Macedo",
-    "motivo": "Fornecimento normal",
-    "unidades_afetadas": 0,
-    "energia_ativa": true
+    "motivo": "Interrupção não programada - Em Deslocamento (OC-PR-1-26I42879)",
+    "unidades_afetadas": 1,
+    "energia_ativa": false
   }
 },
 {
   "model": "ocorrencias.ocorrencia",
-  "pk": 28,
+  "pk": 69,
   "fields": {
     "bairro": "Vila Maria",
     "motivo": "Fornecimento normal",
@@ -131,107 +61,7 @@
 },
 {
   "model": "ocorrencias.ocorrencia",
-  "pk": 29,
-  "fields": {
-    "bairro": "Mário Sérgio",
-    "motivo": "Fornecimento normal",
-    "unidades_afetadas": 0,
-    "energia_ativa": true
-  }
-},
-{
-  "model": "ocorrencias.ocorrencia",
-  "pk": 30,
-  "fields": {
-    "bairro": "Matida",
-    "motivo": "Fornecimento normal",
-    "unidades_afetadas": 0,
-    "energia_ativa": true
-  }
-},
-{
-  "model": "ocorrencias.ocorrencia",
-  "pk": 31,
-  "fields": {
-    "bairro": "Monte Santo",
-    "motivo": "Fornecimento normal",
-    "unidades_afetadas": 0,
-    "energia_ativa": true
-  }
-},
-{
-  "model": "ocorrencias.ocorrencia",
-  "pk": 32,
-  "fields": {
-    "bairro": "Moretti",
-    "motivo": "Fornecimento normal",
-    "unidades_afetadas": 0,
-    "energia_ativa": true
-  }
-},
-{
-  "model": "ocorrencias.ocorrencia",
-  "pk": 33,
-  "fields": {
-    "bairro": "Nossa Senhora Aparecida",
-    "motivo": "Fornecimento normal",
-    "unidades_afetadas": 0,
-    "energia_ativa": true
-  }
-},
-{
-  "model": "ocorrencias.ocorrencia",
-  "pk": 34,
-  "fields": {
-    "bairro": "Ouro Verde",
-    "motivo": "Fornecimento normal",
-    "unidades_afetadas": 0,
-    "energia_ativa": true
-  }
-},
-{
-  "model": "ocorrencias.ocorrencia",
-  "pk": 35,
-  "fields": {
-    "bairro": "Paraíso",
-    "motivo": "Fornecimento normal",
-    "unidades_afetadas": 0,
-    "energia_ativa": true
-  }
-},
-{
-  "model": "ocorrencias.ocorrencia",
-  "pk": 36,
-  "fields": {
-    "bairro": "Perobinha",
-    "motivo": "Fornecimento normal",
-    "unidades_afetadas": 0,
-    "energia_ativa": true
-  }
-},
-{
-  "model": "ocorrencias.ocorrencia",
-  "pk": 37,
-  "fields": {
-    "bairro": "Pompéia",
-    "motivo": "Fornecimento normal",
-    "unidades_afetadas": 0,
-    "energia_ativa": true
-  }
-},
-{
-  "model": "ocorrencias.ocorrencia",
-  "pk": 38,
-  "fields": {
-    "bairro": "Primavera",
-    "motivo": "Fornecimento normal",
-    "unidades_afetadas": 0,
-    "energia_ativa": true
-  }
-},
-{
-  "model": "ocorrencias.ocorrencia",
-  "pk": 39,
+  "pk": 70,
   "fields": {
     "bairro": "Parque Industrial",
     "motivo": "Fornecimento normal",
@@ -241,219 +71,29 @@
 },
 {
   "model": "ocorrencias.ocorrencia",
-  "pk": 40,
+  "pk": 71,
   "fields": {
     "bairro": "Rural",
-    "motivo": "Fornecimento normal",
-    "unidades_afetadas": 0,
-    "energia_ativa": true
+    "motivo": "Interrupção não programada - Em Execução (OC-PR-202613869492)",
+    "unidades_afetadas": 1,
+    "energia_ativa": false
   }
 },
 {
   "model": "ocorrencias.ocorrencia",
-  "pk": 41,
-  "fields": {
-    "bairro": "San Rafael",
-    "motivo": "Fornecimento normal",
-    "unidades_afetadas": 0,
-    "energia_ativa": true
-  }
-},
-{
-  "model": "ocorrencias.ocorrencia",
-  "pk": 42,
-  "fields": {
-    "bairro": "Santa Maria",
-    "motivo": "Fornecimento normal",
-    "unidades_afetadas": 0,
-    "energia_ativa": true
-  }
-},
-{
-  "model": "ocorrencias.ocorrencia",
-  "pk": 43,
-  "fields": {
-    "bairro": "São Francisco",
-    "motivo": "Fornecimento normal",
-    "unidades_afetadas": 0,
-    "energia_ativa": true
-  }
-},
-{
-  "model": "ocorrencias.ocorrencia",
-  "pk": 44,
+  "pk": 72,
   "fields": {
     "bairro": "São Geraldo",
-    "motivo": "Fornecimento normal",
-    "unidades_afetadas": 0,
-    "energia_ativa": true
+    "motivo": "Interrupção não programada - Designada (OC-PR-1-26I42933)",
+    "unidades_afetadas": 1,
+    "energia_ativa": false
   }
 },
 {
   "model": "ocorrencias.ocorrencia",
-  "pk": 45,
-  "fields": {
-    "bairro": "São Pedro",
-    "motivo": "Fornecimento normal",
-    "unidades_afetadas": 0,
-    "energia_ativa": true
-  }
-},
-{
-  "model": "ocorrencias.ocorrencia",
-  "pk": 46,
-  "fields": {
-    "bairro": "Tonico Matheus",
-    "motivo": "Fornecimento normal",
-    "unidades_afetadas": 0,
-    "energia_ativa": true
-  }
-},
-{
-  "model": "ocorrencias.ocorrencia",
-  "pk": 47,
-  "fields": {
-    "bairro": "Torres",
-    "motivo": "Fornecimento normal",
-    "unidades_afetadas": 0,
-    "energia_ativa": true
-  }
-},
-{
-  "model": "ocorrencias.ocorrencia",
-  "pk": 48,
-  "fields": {
-    "bairro": "União",
-    "motivo": "Fornecimento normal",
-    "unidades_afetadas": 0,
-    "energia_ativa": true
-  }
-},
-{
-  "model": "ocorrencias.ocorrencia",
-  "pk": 49,
-  "fields": {
-    "bairro": "Vitória",
-    "motivo": "Fornecimento normal",
-    "unidades_afetadas": 0,
-    "energia_ativa": true
-  }
-},
-{
-  "model": "ocorrencias.ocorrencia",
-  "pk": 50,
+  "pk": 73,
   "fields": {
     "bairro": "Vila Yara",
-    "motivo": "Fornecimento normal",
-    "unidades_afetadas": 0,
-    "energia_ativa": true
-  }
-},
-{
-  "model": "ocorrencias.ocorrencia",
-  "pk": 51,
-  "fields": {
-    "bairro": "Zambon",
-    "motivo": "Fornecimento normal",
-    "unidades_afetadas": 0,
-    "energia_ativa": true
-  }
-},
-{
-  "model": "ocorrencias.ocorrencia",
-  "pk": 54,
-  "fields": {
-    "bairro": "Deijo Mineiro",
-    "motivo": "Fornecimento normal",
-    "unidades_afetadas": 0,
-    "energia_ativa": true
-  }
-},
-{
-  "model": "ocorrencias.ocorrencia",
-  "pk": 55,
-  "fields": {
-    "bairro": "Alphaville",
-    "motivo": "Fornecimento normal",
-    "unidades_afetadas": 0,
-    "energia_ativa": true
-  }
-},
-{
-  "model": "ocorrencias.ocorrencia",
-  "pk": 56,
-  "fields": {
-    "bairro": "Ana Rosa",
-    "motivo": "Fornecimento normal",
-    "unidades_afetadas": 0,
-    "energia_ativa": true
-  }
-},
-{
-  "model": "ocorrencias.ocorrencia",
-  "pk": 57,
-  "fields": {
-    "bairro": "Bela Vista",
-    "motivo": "Fornecimento normal",
-    "unidades_afetadas": 0,
-    "energia_ativa": true
-  }
-},
-{
-  "model": "ocorrencias.ocorrencia",
-  "pk": 58,
-  "fields": {
-    "bairro": "Beleville",
-    "motivo": "Fornecimento normal",
-    "unidades_afetadas": 0,
-    "energia_ativa": true
-  }
-},
-{
-  "model": "ocorrencias.ocorrencia",
-  "pk": 59,
-  "fields": {
-    "bairro": "Carvalho Henriques",
-    "motivo": "Fornecimento normal",
-    "unidades_afetadas": 0,
-    "energia_ativa": true
-  }
-},
-{
-  "model": "ocorrencias.ocorrencia",
-  "pk": 60,
-  "fields": {
-    "bairro": "Celso Fontes",
-    "motivo": "Fornecimento normal",
-    "unidades_afetadas": 0,
-    "energia_ativa": true
-  }
-},
-{
-  "model": "ocorrencias.ocorrencia",
-  "pk": 61,
-  "fields": {
-    "bairro": "Centro",
-    "motivo": "Fornecimento normal",
-    "unidades_afetadas": 0,
-    "energia_ativa": true
-  }
-},
-{
-  "model": "ocorrencias.ocorrencia",
-  "pk": 62,
-  "fields": {
-    "bairro": "Cidade Nova",
-    "motivo": "Fornecimento normal",
-    "unidades_afetadas": 0,
-    "energia_ativa": true
-  }
-},
-{
-  "model": "ocorrencias.ocorrencia",
-  "pk": 63,
-  "fields": {
-    "bairro": "Zequinha Resende",
     "motivo": "Fornecimento normal",
     "unidades_afetadas": 0,
     "energia_ativa": true

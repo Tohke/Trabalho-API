@@ -6,7 +6,10 @@ from django.shortcuts import render
 from django.views.decorators.csrf import csrf_exempt
 
 from .models import Ocorrencia
-from .services import sincronizar_bandeirantes_copel
+from .services import (
+    obter_bairros_oficiais_bandeirantes,
+    sincronizar_bandeirantes_copel,
+)
 
 _ultima_sincronizacao: float | None = None
 INTERVALO_SYNC_SEGUNDOS = 900
@@ -62,12 +65,19 @@ def _converter_inteiro(valor):
             status=400,
         )
     try:
-        return int(valor), None
+        numero = int(valor)
     except (ValueError, TypeError):
         return None, JsonResponse(
             {"erro": "O campo unidades_afetadas deve ser um número inteiro."},
             status=400,
         )
+
+    if numero < 0:
+        return None, JsonResponse(
+            {"erro": "O campo unidades_afetadas não pode ser negativo."},
+            status=400,
+        )
+    return numero, None
 
 
 @csrf_exempt
@@ -88,7 +98,11 @@ def ocorrencias(request):
 
         for campo in ["bairro", "motivo", "unidades_afetadas"]:
             valor = dados.get(campo)
-            if not valor or (isinstance(valor, str) and not valor.strip()):
+            if (
+                valor is None
+                or valor == ""
+                or (isinstance(valor, str) and not valor.strip())
+            ):
                 return JsonResponse(
                     {"erro": f"O campo {campo} é obrigatório."}, status=400
                 )
@@ -97,11 +111,16 @@ def ocorrencias(request):
         if erro:
             return erro
 
+        if "energia_ativa" in dados:
+            energia_ativa = bool(dados["energia_ativa"])
+        else:
+            energia_ativa = unidades == 0
+
         ocorrencia = Ocorrencia.objects.create(
             bairro=str(dados["bairro"]).strip(),
             motivo=str(dados["motivo"]).strip(),
             unidades_afetadas=unidades,
-            energia_ativa=bool(dados.get("energia_ativa", False)),
+            energia_ativa=energia_ativa,
         )
         _registrar_alteracao_manual()
         return JsonResponse(ocorrencia_para_dict(ocorrencia), status=201)
@@ -127,7 +146,11 @@ def ocorrencia_detalhe(request, id):
         for campo in ["bairro", "motivo"]:
             if campo in dados:
                 valor = dados[campo]
-                if not valor or (isinstance(valor, str) and not valor.strip()):
+                if (
+                    valor is None
+                    or valor == ""
+                    or (isinstance(valor, str) and not valor.strip())
+                ):
                     return JsonResponse(
                         {"erro": f"O campo {campo} não pode ficar vazio."},
                         status=400,
@@ -170,4 +193,8 @@ def ocorrencia_detalhe(request, id):
 
 
 def pagina(request):
-    return render(request, "ocorrencias/index.html")
+    return render(
+        request,
+        "ocorrencias/index.html",
+        {"bairros": obter_bairros_oficiais_bandeirantes()},
+    )
